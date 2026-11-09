@@ -102,9 +102,9 @@ This hook runs after drawing the game. To see what a `DrawContext` is, look [her
 
 This hook runs when updating all targets. To see what a `TargetUpdateContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#targetupdatecontext)
 
-### OnDrawKiseki(TargetContext -> Void)`
+### `OnDrawKiseki(TargetContext -> Void)`
 
-Tis hook runs when drawing the tail of a target, called a *kiseki.* To see what a `TargetContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#targetcontext)
+This hook runs when drawing the tail of a target, called a *kiseki.* To see what a `TargetContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#targetcontext)
 
 ## PV Select Menu Hooks
 
