@@ -6,6 +6,8 @@ Some of these hooks will give you `___Context` objects. Properties will be in th
 
 TODO
 
+---
+
 # Available Hooks
 
 ## Mod "hooks"
@@ -19,33 +21,35 @@ Diva.hookManager.registerModHook(hook);
 Diva.hookManager.unregisterModHook(hook)
 ```
 
-### `PreInit(Void -> Void)`
+#### `PreInit(Void -> Void)`
 
 This hook is run before the game's global variables are initialized. You may not need to use this one often.
 
-### `Init(Void -> Void)`
+#### `Init(Void -> Void)`
 
 This hook is run after the game's global variables are initialized. Run most of your mod initialization here.
 
-### `PostInit(Void -> Void)`
+#### `PostInit(Void -> Void)`
 
 This hook is run after all mod DLL's are fully loaded.
 
-### `D3DInit((DxgiSwapChain, D3d11Device, D3d11DeviceContext) -> Void)`
+#### `D3DInit((DxgiSwapChain, D3d11Device, D3d11DeviceContext) -> Void)`
 
 This hook is run when the game's Direct3D is initialized. You can use this in combination with the `OnFrame()` mod hook and `ImGuiDx11` to render ImGui. Look at the [ImGui page of the wiki.](https://github.com/ZSolarDev/Hx4Diva/wiki/Dear-ImGui)
 
-### `OnFrame(DxgiSwapChain -> Void)`
+#### `OnFrame(DxgiSwapChain -> Void)`
 
 This hook is run every frame before the current frame is presented to the screen.
 
-### `OnResize(DxgiSwapChain -> Void)`
+#### `OnResize(DxgiSwapChain -> Void)`
 
 This hook is run every time the games buffers are resized, primarily during window resizing.
 
-### `OnSwapChain(DxgiSwapChain -> Void)`
+#### `OnSwapChain(DxgiSwapChain -> Void)`
 
 This hook is run when the swap chain is changed.
+
+---
 
 ## Gameplay hooks
 
@@ -58,56 +62,114 @@ Diva.hookManager.registerGameHook(hook);
 Diva.hookManager.unregisterGameHook(hook)
 ```
 
-### `OnPvInit(Void -> Void)`
+#### `OnPvInit(Void -> Void)`
 
 This hook runs when the PV is being initialized. If you need to preload or anything along that line for something that's going to happen during the PV, do that here.
 
-### `OnPvInitComplete(Void -> Void)`
+#### `OnPvInitComplete(Void -> Void)`
 
 This hook runs when the PV is fully initialized, and is about to start. If you need to do, play, or show something on screen once the PV begins, do that here.
 
-### `OnPvUpdate(Void -> Void)`
+#### `OnPvUpdate(Void -> Void)`
 
 This hook runs every frame that the PV is being updated.
 
-### `OnPvExit(Void -> Void)`
+#### `OnPvExit(Void -> Void)`
 
 This hook runs when you exit to the PV/song selection screen. Please, do *not* mistake this for running when the PV is complete. This *does not* run when you go to the results screen. This only runs when you're going back to the PV/song selection screen. I do need to add a hook for specifically PV completion eventually.
 
-### `OnPvReset(Void -> Void)`
+#### `OnPvReset(Void -> Void)`
 
 This hook runs when the PV restarts. For example, when the player restarts the PV in the pause menu.
 
-### `OnPvGetHitState(HitContext -> Void)`
+#### `OnPvGetHitState(HitContext -> Void)`
 
 This hook runs for the target that's next to be hit by the player. To see what a `HitContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#hitcontext)
 
-### `OnLoadDscUpdate(DscCtrlContext -> Void)`
+#### `OnLoadDscUpdate(DscCtrlContext -> Void)`
 
 This hook runs when loading the current PV's DSC, during the loading screen. To see what a `DscCtrlContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#dscctrlcontext)
 
-### `OnPvDBParseEntry(PvDBParseContext -> Void)`
+#### `OnPvDBParseEntry(PvDBParseContext -> Void)`
 
 This is the one exception to my earlier statement about *"These are hooks that run while someone is playing a song/PV."* This hook runs at the game's *startup* when loading all PV's. To see what a `PvDBParseContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#pvdbparsecontext)
 
-### `OnDrawGame(DrawContext -> Void)`
+#### `OnDrawGame(DrawContext -> Void)`
 
 This hook runs when drawing the game. If you want to draw anything to the screen, do that here. To see what a `DrawContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#drawcontext)
 
-### `OnDrawGamePost(DrawContext -> Void)`
+#### `OnDrawGamePost(DrawContext -> Void)`
 
 This hook runs after drawing the game. To see what a `DrawContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#drawcontext)
 
-### `OnUpdateTargets(TargetUpdateContext -> Void)`
+#### `OnUpdateTargets(TargetUpdateContext -> Void)`
 
 This hook runs when updating all targets. To see what a `TargetUpdateContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#targetupdatecontext)
 
-### `OnDrawKiseki(TargetContext -> Void)`
+#### `OnDrawKiseki(TargetContext -> Void)`
 
 This hook runs when drawing the tail of a target, called a *kiseki.* To see what a `TargetContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#targetcontext)
+
+---
 
 ## PV Select Menu Hooks
 
 There are two different types of PV select menu hooks. There are ones that work on specifically [Future Tone UI](https://divamodarchive.com/post/25), and ones that work specifically on normal UI.
 
-##
+### Normal UI Hooks
+
+You can register/unregister these hooks via:
+
+```haxe
+Diva.hookManager.registerMenuHook(hook);
+Diva.hookManager.unregisterMenuHook(hook)
+```
+
+#### `OnMenuInit(ResultContext -> Void)`
+
+This hook runs when the PV select menu is initialized. If you need anything to load when the PV select menu is loading up, do that here. To see what a `ResultContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#resultcontext)
+
+#### `OnMenuCreateSortedPVList(MenuSelectionContext -> Void)`
+
+This hook runs when the game builds its list of sorted PV's for the menu. To see what a `MenuSelectionContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#menuselectioncontext)
+
+#### `OnMenuUpdate(MenuSelectionContext -> Void)`
+
+This hook runs when the PV select menu is updated. To see what a `MenuSelectionContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#menuselectioncontext)
+
+#### `OnMenuDraw(Void -> Void)`
+
+This hook runs when the PV select menu is drawn. If you need to draw anything to the screen, draw it here. 
+
+#### `OnMenuExit(ResultContext -> Void)`
+
+This hook runs when the PV select menu is exited. To see what a `ResultContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#resultcontext)
+
+### Future Tone UI Hooks
+
+You can register/unregister these hooks via:
+
+```haxe
+Diva.hookManager.registerDFTMenuHook(hook);
+Diva.hookManager.unregisterDFTMenuHook(hook)
+```
+
+#### `OnMenuInit(FTMenuSelectionContext -> Void)`
+
+This hook runs when the PV select menu is initialized. If you need anything to load when the PV select menu is loading up, do that here. To see what a `FTMenuSelectionContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#ftmenuselectioncontext)
+
+#### `OnMenuCreateSortedPVList(BasicFTMenuSelectionContext -> Void)`
+
+This hook runs when the game builds its list of sorted PV's for the menu. To see what a `BasicFTMenuSelectionContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#basicftmenuselectioncontext)
+
+#### `OnMenuUpdate(FTMenuSelectionContext -> Void)`
+
+This hook runs when the PV select menu is updated. To see what a `FTMenuSelectionContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#ftmenuselectioncontext)
+
+#### `OnMenuDraw(Void -> Void)`
+
+This hook runs when the PV select menu is drawn. If you need to draw anything to the screen, draw it here. 
+
+#### `OnMenuExit(ResultContext -> Void)`
+
+This hook runs when the PV select menu is exited. To see what a `ResultContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#resultcontext)
