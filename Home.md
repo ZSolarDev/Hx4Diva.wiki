@@ -4,5 +4,3 @@
 # Hx4Diva
 
 ## Welcome to the Hx4Diva wiki
-
-TODO.
