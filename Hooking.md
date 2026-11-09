@@ -31,7 +31,7 @@ This hook is run after all mod DLL's are fully loaded.
 
 ### `D3DInit((DxgiSwapChain, D3d11Device, D3d11DeviceContext) -> Void)`
 
-This hook is run when the game's Direct3D is initialized. You can use this in combination with the `OnFrame()` mod hook and `ImGuiDx11` to render ImGui. Look at the [ImGui page of the wiki.](https://github.com/ZSolarDev/Hx4Diva/wiki/ImGui)
+This hook is run when the game's Direct3D is initialized. You can use this in combination with the `OnFrame()` mod hook and `ImGuiDx11` to render ImGui. Look at the [ImGui page of the wiki.](https://github.com/ZSolarDev/Hx4Diva/wiki/Dear-ImGui)
 
 ### `OnFrame(DxgiSwapChain -> Void)`
 
