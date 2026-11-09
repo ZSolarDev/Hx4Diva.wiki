@@ -1,5 +1,7 @@
 Hooking is the mechanism behind how you interact with the game at runtime. A developer is able to hook into different functions ran by the game, which are exposed by haxe.
 
+Some of these hooks will give you `___Context` objects. Properties will be in there. If there is anything that is a `Pointer`, you can simply do `ctx.___.ref` to access its fields.
+
 # Examples
 
 TODO
@@ -47,7 +49,16 @@ This hook is run when the swap chain is changed.
 
 ## Gameplay hooks
 
-LIST HERE.
+These are hooks that run while someone is playing a song/PV, with the one exception being `OnPvDBParseEntry`(see below.)
+
+You can register/unregister these hooks via:
+
+```haxe
+Diva.hookManager.registerGameHook(hook);
+Diva.hookManager.unregisterGameHook(hook)
+```
+
+### `
 
 ## PV Select Menu Hooks
 
