@@ -49,7 +49,7 @@ This hook is run when the swap chain is changed.
 
 ## Gameplay hooks
 
-These are hooks that run while someone is playing a song/PV, with the one exception being `OnPvDBParseEntry`(see below.)
+These are hooks that run while someone is playing a song/PV, with the one exception being [`OnPvDBParseEntry`](https://github.com/ZSolarDev/Hx4Diva/wiki/Hooking#onpvdbparseentrypvdbparsecontext---void).
 
 You can register/unregister these hooks via:
 
