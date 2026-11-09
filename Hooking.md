@@ -108,4 +108,6 @@ This hook runs when drawing the tail of a target, called a *kiseki.* To see what
 
 ## PV Select Menu Hooks
 
-LIST HERE.
+There are two different types of PV select menu hooks. There are ones that work on specifically [Future Tone UI](https://divamodarchive.com/post/25), and ones that work specifically on normal UI.
+
+##
