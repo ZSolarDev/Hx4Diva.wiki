@@ -5,7 +5,7 @@ Diva.hookManager.registerModHook(D3DInit((swapChain, device, deviceCtx) -> {
 }));
 Diva.hookManager.registerModHook(OnFrame((swapChain) -> {
     ImGuiDx11.begin();
-    // Draw ImGui from ImGui.__ here
+    // Draw ImGui from ImGui.__() here
     ImGuiDx11.end();
 }));
 ```
