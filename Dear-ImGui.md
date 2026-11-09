@@ -1,5 +1,3 @@
-### Dear ImGui in Hx4Diva
-
 Hx4Diva comes with [`linc_imgui`](https://github.com/Aidan63/linc_imgui), a library for [Dear ImGui](https://github.com/ocornut/imgui) in Haxe. You can also notice that it expands it, with [`imgui.ImGuiDx11`](https://github.com/ZSolarDev/Hx4Diva/blob/main/src/imgui/ImGuiDx11.hx), adding DirectX support as well as support with Hx4Diva, so that you can easily use ImGui in Project DIVA. The way it's specifically tailored towards Hx4Diva is that it recreates itself every time the swap chain changes via the [OnSwapChain](https://github.com/ZSolarDev/Hx4Diva/wiki/Hooking#onswapchaindxgiswapchain---void) hook. It's simple to use:
 ```haxe
 Diva.hookManager.registerModHook(D3DInit((swapChain, device, deviceCtx) -> {
