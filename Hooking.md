@@ -1,6 +1,6 @@
 Hooking is the mechanism behind how you interact with the game at runtime. A developer is able to hook into different functions ran by the game, which are exposed by haxe.
 
-Some of these hooks will give you `___Context` objects. Properties will be in there. If there is anything that is a `Pointer`, you can simply do `ctx.___.ref` to access its fields.
+Some of these hooks will give you `___Context` objects. Properties will be in there. If there is anything that is a `Pointer`, you can simply do `ctx.fieldHere.ref` to access its fields. Again, ensure not to [***accidentally dereference***](https://github.com/ZSolarDev/Hx4Diva/wiki/Accidental-Dereferences) these `ctx.fieldHere.ref` objects, as these are objects wrapped in `Reference<T>`. For more information on the `___Context` objects, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts)
 
 # Examples
 
@@ -58,7 +58,53 @@ Diva.hookManager.registerGameHook(hook);
 Diva.hookManager.unregisterGameHook(hook)
 ```
 
-### `
+### `OnPvInit(Void -> Void)`
+
+This hook runs when the PV is being initialized. If you need to preload or anything along that line for something that's going to happen during the PV, do that here.
+
+### `OnPvInitComplete(Void -> Void)`
+
+This hook runs when the PV is fully initialized, and is about to start. If you need to do, play, or show something on screen once the PV begins, do that here.
+
+### `OnPvUpdate(Void -> Void)`
+
+This hook runs every frame that the PV is being updated.
+
+### `OnPvExit(Void -> Void)`
+
+This hook runs when you exit to the PV/song selection screen. Please, do *not* mistake this for running when the PV is complete. This *does not* run when you go to the results screen. This only runs when you're going back to the PV/song selection screen. I do need to add a hook for specifically PV completion eventually.
+
+### `OnPvReset(Void -> Void)`
+
+This hook runs when the PV restarts. For example, when the player restarts the PV in the pause menu.
+
+### `OnPvGetHitState(HitContext -> Void)`
+
+This hook runs for the target that's next to be hit by the player. To see what a `HitContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#hitcontext)
+
+### `OnLoadDscUpdate(DscCtrlContext -> Void)`
+
+This hook runs when loading the current PV's DSC, during the loading screen. To see what a `DscCtrlContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#dscctrlcontext)
+
+### `OnPvDBParseEntry(PvDBParseContext -> Void)`
+
+This is the one exception to my earlier statement about *"These are hooks that run while someone is playing a song/PV."* This hook runs at the game's *startup* when loading all PV's. To see what a `PvDBParseContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#pvdbparsecontext)
+
+### `OnDrawGame(DrawContext -> Void)`
+
+This hook runs when drawing the game. If you want to draw anything to the screen, do that here. To see what a `DrawContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#drawcontext)
+
+### `OnDrawGamePost(DrawContext -> Void)`
+
+This hook runs after drawing the game. To see what a `DrawContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#drawcontext)
+
+### `OnUpdateTargets(TargetUpdateContext -> Void)`
+
+This hook runs when updating all targets. To see what a `TargetUpdateContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#targetupdatecontext)
+
+### OnDrawKiseki(TargetContext -> Void)`
+
+Tis hook runs when drawing the tail of a target, called a *kiseki.* To see what a `TargetContext` is, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts#targetcontext)
 
 ## PV Select Menu Hooks
 
