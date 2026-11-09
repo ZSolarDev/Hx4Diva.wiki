@@ -9,4 +9,4 @@ Diva.hookManager.registerModHook(OnFrame((swapChain) -> {
     ImGuiDx11.end();
 }));
 ```
-To destroy ImGui, you can run `ImGuiDx11.destroy()`. The `revive` parameter is whether it should unregister the OnSwapChain hook. This is set to `true` while recreating itself in its OnSwapChain hook, but in most cases, you'd want to leave it blank so it can default to `false`, or pass in `false`.
+To destroy ImGui, you can run `ImGuiDx11.destroy(revive)`. The `revive` parameter is whether it should unregister the OnSwapChain hook. This is set to `true` while recreating itself in its OnSwapChain hook, but in most cases, you'd want to leave it blank so it can default to `false`, or pass in `false`.
