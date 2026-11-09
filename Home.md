@@ -3,9 +3,6 @@
 
 # Hx4Diva
 
-### *Simple creation of [Hatsune Miku: Project DIVA Mega Mix+](https://miku.sega.com/megamixplus/index.html) mods in [Haxe](https://haxe.org).*
-</div>
-
 ## Welcome to the Hx4Diva wiki
 
 TODO.
