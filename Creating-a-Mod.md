@@ -3,7 +3,7 @@
 To start, follow this process:
 
 - If you haven't already, install the haxelib via `haxelib install Hx4Diva`
-- Set up Hx4Diva via `haxelib run hx4diva setup`
+- Set up Hx4Diva via `haxelib run Hx4Diva setup`
 - Go to the directory you want to create the project *folder* in, and run `hx4diva create "Your project name goes here"`
   - You can leave the name blank/undefined too, it'll default to *"DummyMod"*.
 
