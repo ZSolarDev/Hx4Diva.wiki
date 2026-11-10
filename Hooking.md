@@ -2,9 +2,9 @@ Hooking is the mechanism behind how you interact with the game at runtime. A dev
 
 Some of these hooks will give you `___Context` objects. Properties will be in there. If there is anything that is a `Pointer`, you can simply do `ctx.fieldHere.ref` to access its fields. Again, ensure not to [***accidentally dereference***](https://github.com/ZSolarDev/Hx4Diva/wiki/Accidental-Dereferences) these `ctx.fieldHere.ref` objects, as these are objects wrapped in `Reference<T>`. For more information on the `___Context` objects, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts)
 
-# Examples
+# How to use
 
-TODO
+`Diva` exposes
 
 ---
 
@@ -18,7 +18,7 @@ You can register/unregister these hooks via:
 
 ```haxe
 Diva.hookManager.registerModHook(hook);
-Diva.hookManager.unregisterModHook(hook)
+Diva.hookManager.unregisterModHook(hook);
 ```
 
 #### `PreInit(Void -> Void)`
@@ -59,7 +59,7 @@ You can register/unregister these hooks via:
 
 ```haxe
 Diva.hookManager.registerGameHook(hook);
-Diva.hookManager.unregisterGameHook(hook)
+Diva.hookManager.unregisterGameHook(hook);
 ```
 
 #### `OnPvInit(Void -> Void)`
@@ -122,7 +122,7 @@ You can register/unregister these hooks via:
 
 ```haxe
 Diva.hookManager.registerMenuHook(hook);
-Diva.hookManager.unregisterMenuHook(hook)
+Diva.hookManager.unregisterMenuHook(hook);
 ```
 
 #### `OnMenuInit(ResultContext -> Void)`
@@ -151,7 +151,7 @@ You can register/unregister these hooks via:
 
 ```haxe
 Diva.hookManager.registerDFTMenuHook(hook);
-Diva.hookManager.unregisterDFTMenuHook(hook)
+Diva.hookManager.unregisterDFTMenuHook(hook);
 ```
 
 #### `OnMenuInit(FTMenuSelectionContext -> Void)`
