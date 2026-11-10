@@ -1,5 +1,3 @@
-# Contexts
-
 A "context" is an object passed into a hook that has pointers from Project DIVA or a result that needs to be passed back to Project DIVA.
 
 ## Contexts Available
