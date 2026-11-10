@@ -11,7 +11,7 @@ And you have your project inside of a folder named what you put in the command. 
 
 - `name`
 - `description` *[optional]*
-- `authors` *[optional]
+- `authors` *[optional]*
 - `version` *[optional]*
 - `main` *(your main class.)*
 - `classPath` *(the path to your source code folder.)*
