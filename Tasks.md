@@ -34,3 +34,12 @@ class DummyTask extends DTask {
 ```
 
 There's also a function in `DTask` called `basic()`. This is left undocumented, because I don't know what it's for. If someone could let me know, that would be great.
+
+Once you create your task, you can register and unregister it under a name as such:
+
+```haxe
+Diva.taskManager.registerTask('DummyTask', new DummyTask());
+Diva.taskManager.unregisterTask('DummyTask', destroy);
+```
+
+The `destroy` parameter under `unregisterTask` is if the task should have `destroy()` called on it or not.
