@@ -27,4 +27,4 @@ Once your `mod.json` is filled out, you can build it to a mod via `hx4diva build
 
 # Programming Your Project
 
-TODO
+For some simple mod demos, view the [demos page](https://github.com/ZSolarDev/Hx4Diva/wiki/Demos) on the wiki.
