@@ -1,10 +1,23 @@
-Hooking is the mechanism behind how you interact with the game at runtime. A developer is able to hook into different functions ran by the game, which are exposed by haxe.
-
-Some of these hooks will give you `___Context` objects. Properties will be in there. If there is anything that is a `Pointer`, you can simply do `ctx.fieldHere.ref` to access its fields. Again, ensure not to [***accidentally dereference***](https://github.com/ZSolarDev/Hx4Diva/wiki/Accidental-Dereferences) these `ctx.fieldHere.ref` objects, as these are objects wrapped in `Reference<T>`. For more information on the `___Context` objects, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts)
+Hooking is the mechanism behind how you interact with the game at runtime. Put simply, it allows you to hook into different functions ran by the game.
 
 # How to use
 
-`Diva` exposes
+`Diva` exposes `hookManager`, which contains registration methods for various hooks types, being mod "hooks", game hooks, menu hooks, and DFT menu hooks. To actually create a hook, it's simple. Choose a hook type first:
+
+- A mod "hook" is run by DML, and has functions like `PreInit`, `Init`, and `PostInit`, but also some like `OnFrame`, `OnResize`, `OnD3DInit`(Direct3D init).
+- A game hook is a hook that's called some time during player gameplay. It includes things like `OnPvInit`, `OnPvUpdate`, `OnPvGetHitState`, etc.
+- A menu hook is a hook that's called some time while in the PV/song select menu, including things like `OnMenuInit`, `OnMenuDraw`, etc.
+- a DFT(Diva *Future Tone*) menu hook is a hook that's called some time while in the PV/song select menu, SPECIFICALLY with [Future Tone UI](https://divamodarchive.com/post/25), including things like `OnMenuInit, `OnMenuDraw`, etc.
+
+Once you have a hook type chosen, you can choose any hook from the [list of available hooks](https://github.com/ZSolarDev/Hx4Diva/wiki/Hooking#available-hooks) below. Once you know exactly what you're going to hook into, you can register your hook. For example, if I chose the Init mod hook, I would do this:
+
+```haxe
+Diva.hookManager.registerModHook(Init(() -> {
+    // Code here.
+}));
+```
+
+Some of these hooks even pass in parameters, some giving you you `___Context` objects (mod "hooks" are an exception, and come in the form of normal parameters). For more information on the `___Context` objects, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Contexts)
 
 ---
 
