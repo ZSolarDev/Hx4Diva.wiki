@@ -1,6 +1,6 @@
-A "context" is an object passed into a hook that has pointers from Project DIVA or a result that needs to be passed back to Project DIVA.
+Some hooks will pass in parameters, some giving you you `___Context` objects (mod "hooks" are an exception, and come in the form of normal parameters). Properties will be inside of this `___Context` object, and some of these may be pointers from Project DIVA or a result that needs to be passed back to Project DIVA. These parameters are wrapped because hxcpp can easily cause native type wrapping issues otherwise. If there are any pointers, they will be typed as `Star<T>`. Again, ensure not to [***accidentally dereference***](https://github.com/ZSolarDev/Hx4Diva/wiki/Accidental-Dereferences) these.
 
-## Contexts Available
+## Available Contexts
 
 ### `HitContext`
 
