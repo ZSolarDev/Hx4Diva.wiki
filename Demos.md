@@ -1,4 +1,4 @@
-## Simple Text Rendering
+# Simple Text Rendering
 
 `Spr` exposes a function called `drawSimpleText`, which allows you to draw any text you want at any color and resolution at any position with a set font and clip. Below is a simple demo of how to use it to render the current song in the PV select menu.
 
@@ -41,7 +41,9 @@ class Main {
 
 ***As you can see, there is our "Current song:" text, centered at the top of the screen.***
 
-# Task System Demo
+---
+
+# Task System
 
 The task system is simple to use, with all you need being a class which extends `diva.task.DTask`, and to register it via `Diva.taskManager.registerTask(name, task);`. Below is a demo which draws text using the task system.
 
@@ -54,7 +56,7 @@ class Main {
     // Mod DLL entrypoint.
     public static function main() {
         Diva.initMod(); // Initialize the mod.
-        // Registers our new test task.
+        // Register our new test task.
         Diva.taskManager.registerTask('test', new TestTask());
     }
 }
@@ -78,6 +80,49 @@ class TestTask extends DTask {
 <img src="https://github.com/user-attachments/assets/e44e8324-6d15-4db3-9863-d996ebe76f1b" />
 
 ***As you can see, there is our "Drawing from a task." text, centered at the top of the screen. A task has more capability than just drawing, and to see that, look [here.](https://github.com/ZSolarDev/Hx4Diva/wiki/Tasks)***
+
+---
+
+# ImGui
+
+Hx4Diva features built-in ImGui support, done via `linc_imgui` as well as `linc_directx`. ImGui is fairly simple to use, so I suggest to use it for any debug UI's you need. Below is a simple demo, showing the ImGui demo window.
+
+```haxe
+package;
+
+import diva.Diva;
+import imgui.ImGui;
+import imgui.ImGuiDx11;
+
+class Main {
+    // Mod DLL entrypoint.
+    public static function main() {
+        Diva.initMod(); // Initialize the mod.
+
+        // Make a hook that runs code on Direct3D initialization.
+        Diva.hookManager.registerModHook(D3DInit((swapChain, device, deviceContext) -> {
+            // Initialize ImGui with the swap chain, device, and device context.
+            ImGuiDx11.init(swapChain, device, deviceContext);
+        }));
+
+        // Make a hook that runs code on each frame.
+        Diva.hookManager.registerModHook(OnFrame((swapChain) -> {
+            // Begin ImGui, show the demo window, and end ImGui with the swap chain.
+            ImGuiDx11.begin();
+            ImGui.showDemoWindow();
+            ImGuiDx11.end(swapChain);
+        }));
+    }
+}
+```
+
+***This demo produces the following result.***
+
+<img src="https://github.com/user-attachments/assets/58c5fd3b-6022-4548-a5ec-8da1adc9f52d" />
+
+***As you can see, the ImGui demo UI is fully functional.***
+
+---
 
 # AETs
 
@@ -153,13 +198,11 @@ class Main {
 
 ![](https://github.com/ZSolarDev/Hx4Diva/blob/main/_art/AETDemo.gif)
 
-***As you can see, something something blah blah blah write this text later.***
-
-A good resource for base-game AET scene and set names and ID's are located at DIVA Mod Archive, with the spreadsheet for sets being [here](divamodarchive.com/aet_set_spreadsheet), and the spreadsheet for scenes being [here.](https://divamodarchive.com/aet_scene_spreadsheet)
+***As you can see, there is a rainbow half-transparent spinning triangle, looping it animation forever. That's our custom AET element. A good resource for base-game AET scene and set names and ID's are located at DIVA Mod Archive, with the spreadsheet for sets being [here](divamodarchive.com/aet_set_spreadsheet), and the spreadsheet for scenes being [here.](https://divamodarchive.com/aet_scene_spreadsheet)***
 
 ## Modifying Existing AETs in Gameplay
 
-In addition to creating your own AET elements, you can also modify already existing ones. Each target in the game actually exposes its target AET, the button's AET, and the AET of the target effect. In this demo, I'll be modifying the target's AET.
+In addition to creating your own AET elements, you can also modify already existing ones. Modifying existing ones means you don't have the simplicity that `AetContainer`/`AetElement` offers, but the simplicity isn't as necessary, because the AET isn't owned by you by default. Because you can't use `AetContainer` or `AetElement`, you need to interact with them directly, via `Aet`. Each target in the game actually exposes its target AET, the button's AET, and the AET of the target effect. In the demo below, I'll be modifying the target's AET.
 
 ```haxe
 package;
