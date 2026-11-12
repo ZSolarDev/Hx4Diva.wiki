@@ -7,7 +7,7 @@ Hooking is the mechanism behind how you interact with the game at runtime. Put s
 - A mod "hook" is run by DML, and has functions like `PreInit`, `Init`, and `PostInit`, but also some like `OnFrame`, `OnResize`, `OnD3DInit`(Direct3D init).
 - A game hook is a hook that's called some time during player gameplay. It includes things like `OnPvInit`, `OnPvUpdate`, `OnPvGetHitState`, etc.
 - A menu hook is a hook that's called some time while in the PV/song select menu, including things like `OnMenuInit`, `OnMenuDraw`, etc.
-- a DFT(Diva *Future Tone*) menu hook is a hook that's called some time while in the PV/song select menu, SPECIFICALLY with [Future Tone UI](https://divamodarchive.com/post/25), including things like `OnMenuInit, `OnMenuDraw`, etc.
+- a DFT(Diva *Future Tone*) menu hook is a hook that's called some time while in the PV/song select menu, SPECIFICALLY with [Future Tone UI](https://divamodarchive.com/post/25), including things like `OnMenuInit`, `OnMenuDraw`, etc.
 
 Once you have a hook type chosen, you can choose any hook from the [list of available hooks](https://github.com/ZSolarDev/Hx4Diva/wiki/Hooking#available-hooks) below. Once you know exactly what you're going to hook into, you can register your hook. For example, if I chose the Init mod hook, I would do this:
 
