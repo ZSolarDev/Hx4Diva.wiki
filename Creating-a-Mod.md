@@ -17,6 +17,7 @@ And you have your project inside of a folder named what you put in the command. 
 - `classPath` *(the path to your source code folder.)*
 - `modOutput` *(the path your mod will build to.)*
 - `dependencies` *[optional]*
+- `defines` *[optional]*
 - `macros` *(hxml macro commands.) [optional]*
 - `postBuildCommands` *[optional]*
 - `append` *[optional]*
