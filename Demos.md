@@ -27,7 +27,7 @@ class Main {
         // Make a hook that runs code when the PV select menu is being drawn.
         Diva.hookManager.registerMenuHook(OnMenuDraw(() -> {
             // Draw simple text with parameters:
-            // x: center(cause center param is true), y: 100, res: 2(smaller res = bigger text), 
+            // x: center(cause center param is true), y: 100, res: 2, 
             // prio: 20, text: (text below), center: true(centers on x axis), color: white, and no clip.
             Spr.drawSimpleText(0, 100, 2, 20, 'Current song: $curPvName', true, 0xFFFFFFFF, null);
         }));
