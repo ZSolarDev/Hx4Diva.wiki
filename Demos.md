@@ -8,6 +8,7 @@ package;
 import diva.Diva;
 import diva.types.display.spr.Spr;
 import diva.types.pv_db.PvDB;
+import diva.types.display.ResolutionMode;
 
 class Main {
     // Stores the name of the currently selected PV.
@@ -27,9 +28,9 @@ class Main {
         // Make a hook that runs code when the PV select menu is being drawn.
         Diva.hookManager.registerMenuHook(OnMenuDraw(() -> {
             // Draw simple text with parameters:
-            // x: center(cause center param is true), y: 100, res: 2, 
+            // x: center(cause center param is true), y: 100, res: FHD, 
             // prio: 20, text: (text below), center: true(centers on x axis), color: white, and no clip.
-            Spr.drawSimpleText(0, 100, 2, 20, 'Current song: $curPvName', true, 0xFFFFFFFF, null);
+            Spr.drawSimpleText(0, 100, ResolutionMode.Res_FHD, 20, 'Current song: $curPvName', true, 0xFFFFFFFF, null);
         }));
     }
 }
@@ -51,6 +52,7 @@ The task system is simple to use, with all you need being a class which extends 
 import diva.Diva;
 import diva.task.DTask;
 import diva.types.display.spr.Spr;
+import diva.types.display.ResolutionMode;
 
 class Main {
     // Mod DLL entrypoint.
@@ -68,9 +70,9 @@ class TestTask extends DTask {
     // The same thing applies to a task's update function.
     override public function draw() {
         // Draw simple text with parameters:
-        // x: center(cause center param is true), y: 150, res: 5(smaller res = bigger text),
+        // x: center(cause center param is true), y: 150, res: FHD,
         // prio: 20, text: (text below), center: true(centers on x axis), color: white, and no clip.
-        Spr.drawSimpleText(0, 150, 5, 20, 'Drawing from a task.', true, 0xFFFFFFFF, null);
+        Spr.drawSimpleText(0, 150, ResolutionMode.Res_FHD, 20, 'Drawing from a task.', true, 0xFFFFFFFF, null);
     }
 }
 ```
@@ -139,7 +141,7 @@ import diva.Diva;
 import diva.types.display.aet.Aet;
 import diva.types.display.aet.AetElementContainer;
 import diva.types.display.aet.AetFlags;
-import diva.types.display.aet.AetResMode;
+import diva.types.display.ResolutionMode;
 
 class Main {
     // If the AET has started playing or not.
@@ -172,10 +174,10 @@ class Main {
             // and set the element of the scene to the ID we fetched.
             element.setScene(Aet.findAetScene('AET_GAM_CMN_MAIN')[0].id);
             // Set the layer we want to play on the element, with name: tgtbg_sankaku,
-            // flags: Loop, prio: 5, resMode; FHD(1920x1080), with no start/end markers or defined position.
-            // This function also stsrts playing the AET. This returns a bool, with false if
+            // flags: Loop, prio: 5, resMode: FHD(1920x1080), with no start/end markers or defined position.
+            // This function also starts playing the AET. This returns a bool, with false if
             // it failed to load the AET for whatever reason.
-            element.setLayer('tgtbg_sankaku', AetFlags.Loop, 5, AetResMode.Res_FHD, '', '', null);
+            element.setLayer('tgtbg_sankaku', AetFlags.Loop, 5, ResolutionMode.Res_FHD, '', '', null);
             // Make the element half transparent.
             element.setOpacity(0.5);
             // Mark played as true, so we don't set this up constantly.
